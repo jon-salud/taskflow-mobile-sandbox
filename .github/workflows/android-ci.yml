@@ -48,10 +48,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Install Appium 3 & WebdriverIO suite
+      - name: Install Appium & WebdriverIO suite
         run: |
-          npm install -g appium@3
-          appium driver install uiautomator2
+          npm install -g appium@4.1.0
+          appium driver install uiautomator2@10.8.5
           npm --prefix tests-ts ci
       - name: Run Appium smoke test on hardware-accelerated emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0

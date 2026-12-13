@@ -34,13 +34,16 @@ Follow this **First-Time Mobile Workstation Setup Addendum** if you have never s
      ```
 4. Verify your emulator is visible: `adb devices` (should show `emulator-5554  device`).
 
-### 3. Appium 3, Drivers & Appium Inspector
+### 3. Appium Server, Drivers & Appium Inspector
+Install matching Appium server and driver versions so `uiautomator2` and `xcuitest` share the same peer-dependency range (avoids npm `ERESOLVE` errors when installing both):
 ```bash
-npm install -g appium@3
+npm install -g appium@latest
 appium driver install uiautomator2
 # Optional on macOS only:
 appium driver install xcuitest
 ```
+*(To pin explicit versions instead of `latest`, match the server and driver majors — for example `npm install -g appium@4.1.0`, `appium driver install uiautomator2@10.8.5`, `appium driver install xcuitest@13.9.8`.)*
+
 Install **Appium Inspector** from the official Appium Inspector GitHub Releases to inspect accessibility trees interactively.
 
 ### 4. Optional macOS iOS Simulator Setup
@@ -55,9 +58,12 @@ Install **Appium Inspector** from the official Appium Inspector GitHub Releases 
 ### 5. Download Pre-Built Binaries & Run Preflight Check
 1. Click **Use this template** on `github.com/jon-salud/taskflow-mobile-sandbox` and clone your repo.
 2. Download `TaskFlowMobile-android.apk` (and `TaskFlowMobile-ios-simulator.app.zip` on macOS) from **Releases → `v1.0.0`** into `./dist/`.
-3. Run the preflight doctor and R3 security/hygiene audit:
+3. Run the preflight doctor, Appium driver doctor, and R3 security/hygiene audit:
    ```bash
    npm run doctor
+   appium driver doctor uiautomator2
+   # Optional on macOS only:
+   appium driver doctor xcuitest
    npm run test:unit
    npm run audit:security
    ```
