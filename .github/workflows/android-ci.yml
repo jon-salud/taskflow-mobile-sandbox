@@ -62,9 +62,10 @@ jobs:
           profile: pixel_6
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
+            mkdir -p logs
             appium --port 4723 --log logs/appium.log &
             APPIUM_PID=$!
-            sleep 5
+            timeout 30 bash -c 'until curl -sf http://127.0.0.1:4723/status > /dev/null; do sleep 1; done'
             MOBILE_PLATFORM=android npm run test:ts
             kill $APPIUM_PID
       - name: Scrub and upload sanitized logs
