@@ -113,11 +113,24 @@ If your laptop cannot run a local Android Emulator (or you are editing inside Gi
 ---
 
 ## Opt-In Mobile Bug Modes
-Appium resets app data between sessions by default (`noReset: false`), so pass `TASKFLOW_BUG_MODES` at test launch (Android & iOS) to inject regressions:
+Both the Android and iOS Simulator TaskFlow apps implement full parity for all 13 bug modes. Because Appium resets app data between sessions by default (`noReset: false`), pass `TASKFLOW_BUG_MODES` at test launch on either platform:
 ```sh
+# Android
 MOBILE_PLATFORM=android TASKFLOW_BUG_MODES=auth-expiry npm run test:ts
+
+# iOS Simulator
+MOBILE_PLATFORM=ios IOS_DEVICE_NAME="iPhone 17" TASKFLOW_BUG_MODES=auth-expiry npm run test:ts
 ```
-When toggling **Bugs (0)** manually or via deep link (`adb shell am start -W -a android.intent.action.VIEW -d "taskflow://bug-mode?mode=missing-a11y-id,dom-reorder"`), run Appium with `APPIUM_NO_RESET=1` so the persisted state survives session startup.
+When toggling **Bugs (0)** / **Bug Modes (0)** manually or via deep link, run Appium with `APPIUM_NO_RESET=1` so the persisted state survives session startup:
+```sh
+# Android deep link
+adb shell am start -W -a android.intent.action.VIEW -d "taskflow://bug-mode?mode=missing-a11y-id,dom-reorder"
+APPIUM_NO_RESET=1 MOBILE_PLATFORM=android npm run test:ts
+
+# iOS Simulator deep link
+xcrun simctl openurl booted "taskflow://bug-mode?mode=missing-a11y-id,dom-reorder"
+APPIUM_NO_RESET=1 MOBILE_PLATFORM=ios IOS_DEVICE_NAME="iPhone 17" npm run test:ts
+```
 
 Supported modes:
 `auth-expiry`, `cross-tenant-deeplink`, `sensitive-log-leak`, `missing-a11y-id`, `dom-reorder`, `slow-hydration`, `stale-toast`, `permission-deny-loop`, `webview-delay`, `api-500`, `small-screen-clip`, `race-condition`, `background-anr-crash`.
