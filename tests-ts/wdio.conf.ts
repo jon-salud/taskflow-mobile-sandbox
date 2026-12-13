@@ -26,6 +26,13 @@ const iosCaps = {
   "appium:automationName": "XCUITest",
   "appium:deviceName": process.env.IOS_DEVICE_NAME || "iPhone 17",
   ...(process.env.IOS_PLATFORM_VERSION ? { "appium:platformVersion": process.env.IOS_PLATFORM_VERSION } : {}),
+  ...(process.env.IOS_UDID ? { "appium:udid": process.env.IOS_UDID } : {}),
+  ...(process.env.IOS_XCODE_ORG_ID
+    ? {
+        "appium:xcodeOrgId": process.env.IOS_XCODE_ORG_ID,
+        "appium:xcodeSigningId": process.env.IOS_XCODE_SIGNING_ID || "Apple Development",
+      }
+    : {}),
   "appium:app": process.env.IOS_APP_PATH || resolve("../dist/TaskFlowMobile-ios-simulator.app.zip"),
   ...(bugModes ? { "appium:processArguments": { env: { TASKFLOW_BUG_MODES: bugModes } } } : {}),
   ...(noReset ? { "appium:noReset": true } : {}),

@@ -241,19 +241,19 @@ struct ContentView: View {
 
             TabView(selection: $store.selectedTab) {
                 LoginView(store: store)
-                    .tabItem { Label("Login", systemImage: "person.badge.key") }
+                    .tabItem { Label("Login", systemImage: "person.badge.key").accessibilityIdentifier("login-tab") }
                     .tag(0)
 
                 TasksView(store: store, showCreateSheet: $showCreateSheet)
-                    .tabItem { Label("Tasks", systemImage: "checklist") }
+                    .tabItem { Label("Tasks", systemImage: "checklist").accessibilityIdentifier("tasks-tab") }
                     .tag(1)
 
                 DialogsView(store: store, showConfirmAlert: $showConfirmAlert)
-                    .tabItem { Label("Dialogs", systemImage: "exclamationmark.bubble") }
+                    .tabItem { Label("Dialogs", systemImage: "exclamationmark.bubble").accessibilityIdentifier("dialogs-tab") }
                     .tag(2)
 
                 WebViewScreen(store: store)
-                    .tabItem { Label("Report", systemImage: "globe") }
+                    .tabItem { Label("Report", systemImage: "globe").accessibilityIdentifier("webview-tab") }
                     .tag(3)
             }
         }
@@ -321,6 +321,9 @@ struct TasksView: View {
             HStack {
                 Text("Tasks").font(.title2.bold())
                 Spacer()
+                Button("Refresh") { store.refreshTasks() }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("refresh-tasks-btn")
                 Button("+ New Task") { showCreateSheet = true }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("open-create-task")
@@ -361,6 +364,7 @@ struct TasksView: View {
                         }
                     }
                 }
+                .accessibilityIdentifier("tasks-scroll-list")
                 .refreshable {
                     store.refreshTasks()
                 }
@@ -457,6 +461,7 @@ struct WebViewScreen: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Hybrid WebView Report").font(.headline).padding(.horizontal)
             HybridWebView(delayMs: store.hasBug("webview-delay") ? 2000 : 50, sessionId: store.sessionId)
+                .accessibilityIdentifier("hybrid-webview")
         }
     }
 }

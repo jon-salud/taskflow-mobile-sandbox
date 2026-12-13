@@ -15,6 +15,13 @@ def build_options(worker_offset: int = 0):
     if platform == "ios":
         opts = XCUITestOptions()
         opts.device_name = os.getenv("IOS_DEVICE_NAME", "iPhone 17")
+        if os.getenv("IOS_PLATFORM_VERSION"):
+            opts.platform_version = os.getenv("IOS_PLATFORM_VERSION")
+        if os.getenv("IOS_UDID"):
+            opts.udid = os.getenv("IOS_UDID")
+        if os.getenv("IOS_XCODE_ORG_ID"):
+            opts.set_capability("appium:xcodeOrgId", os.getenv("IOS_XCODE_ORG_ID"))
+            opts.set_capability("appium:xcodeSigningId", os.getenv("IOS_XCODE_SIGNING_ID", "Apple Development"))
         opts.app = os.getenv("IOS_APP_PATH", str(root_dir / "dist" / "TaskFlowMobile-ios-simulator.app.zip"))
         if bug_modes:
             opts.set_capability("appium:processArguments", {"env": {"TASKFLOW_BUG_MODES": bug_modes}})
@@ -41,7 +48,8 @@ def build_options(worker_offset: int = 0):
 
 @pytest.fixture
 def driver():
-    worker_offset = int(os.getenv("PYTEST_XDIST_WORKER_COUNT", "0"))
+    worker_id = os.getenv("PYTEST_XDIST_WORKER", "gw0")
+    worker_offset = int(worker_id.replace("gw", "") or "0") if worker_id.startswith("gw") else 0
     appium_url = os.getenv("APPIUM_URL", "http://127.0.0.1:4723")
     drv = webdriver.Remote(appium_url, options=build_options(worker_offset))
     yield drv
