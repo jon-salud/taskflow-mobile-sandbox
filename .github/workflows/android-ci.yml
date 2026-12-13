@@ -61,13 +61,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            mkdir -p logs
-            appium --port 4723 --log logs/appium.log &
-            APPIUM_PID=$!
-            timeout 30 bash -c 'until curl -sf http://127.0.0.1:4723/status > /dev/null; do sleep 1; done'
-            MOBILE_PLATFORM=android npm run test:ts
-            kill $APPIUM_PID
+          script: bash scripts/run-android-ci.sh
       - name: Scrub and upload sanitized logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
