@@ -31,5 +31,6 @@ logs/
 
 # OS / Editor
 .DS_Store
+.idea/
 .env
 .env.local
