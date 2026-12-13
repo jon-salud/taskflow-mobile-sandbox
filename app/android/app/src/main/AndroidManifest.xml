@@ -9,7 +9,7 @@
         android:allowBackup="false"
         android:label="TaskFlow Mobile"
         android:usesCleartextTraffic="true"
-        android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
             android:name=".MainActivity"
