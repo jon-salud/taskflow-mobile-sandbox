@@ -20,7 +20,12 @@ Follow this **First-Time Mobile Workstation Setup Addendum** if you have never s
 
 ### 2. Android Studio, Android SDK & Emulator (Primary Hands-On Path)
 1. Install **Android Studio** and launch it once to finish the Standard SDK setup.
-2. Open **Virtual Device Manager** in Android Studio, create a **Pixel 6 / API 34 or 35** emulator (`x86_64` on Intel/AMD/Linux/Windows, `arm64-v8a` on Apple Silicon), and boot it once.
+2. **Create and boot an Android Virtual Device (AVD) in Android Studio:**
+   - On the Android Studio Welcome screen, click **More Actions ▾ → Virtual Device Manager** (if a project is open, choose **Tools → Device Manager** or the right-sidebar phone icon).
+   - Click **`+`** (**Create Virtual Device**).
+   - Under **Category → Phone**, select **Pixel 6** (or **Medium Phone**) and click **Next**.
+   - Select **API 34** or **API 35** (**`arm64-v8a`** on Apple Silicon Macs, **`x86_64`** on Intel/AMD Windows or Linux). Click the **↓ Download** icon beside the system image if it isn't downloaded yet, then click **Next → Finish**.
+   - Click the **▶ (Play)** button beside your new device to boot it, wait for the Android home screen, and confirm it is ready.
 3. **Persist `JAVA_HOME`, `ANDROID_HOME`, and SDK tools** in your shell profile (bare `export` / `$env:` commands only last for the current terminal tab, so a new tab will report `NOT set!` when running `appium driver doctor`):
    - **macOS (`~/.zshrc`):**
      ```bash
@@ -62,14 +67,27 @@ appium driver install xcuitest
 
 Install **Appium Inspector** from the official Appium Inspector GitHub Releases to inspect accessibility trees interactively.
 
-### 4. Optional macOS iOS Simulator Setup
+### 4. Optional macOS iOS Simulator Setup (`Device Hub` on Xcode 27+ / `Simulator` on earlier Xcode)
 1. Install full **Xcode** from the Mac App Store (Command Line Tools alone is not enough).
-2. Point `xcode-select` to `Xcode.app` and accept the license:
+2. Point `xcode-select` to `Xcode.app`, accept the license, and list available simulators:
    ```bash
    sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
    sudo xcodebuild -license accept
-   xcrun simctl list runtimes
+   xcrun simctl list devices available
    ```
+3. **Open a Simulator GUI:**
+   - **Xcode 27+:** Apple replaced `Simulator.app` with **Device Hub** — open **Xcode → Open Developer Tool → Device Hub** (or `/Applications/Xcode.app/Contents/Applications/DeviceHub.app`).
+   - **Xcode 16 and earlier:** **Xcode → Open Developer Tool → Simulator**.
+   - **CLI (any Xcode version):** `xcrun simctl boot "iPhone 17"` (use any device name printed by `xcrun simctl list devices available`, e.g., `iPhone 18 Pro`).
+4. **Run the iOS sanity test:**
+   - Place `TaskFlowMobile-ios-simulator.app.zip` (from Release `v1.0.0`) into `./dist/`.
+   - Install and verify the iOS driver: `appium driver install xcuitest && appium driver doctor xcuitest`.
+   - Keep **Terminal 1** running `appium --port 4723`, then in **Terminal 2**:
+     ```bash
+     MOBILE_PLATFORM=ios IOS_DEVICE_NAME="iPhone 17" npm run test:ts
+     # or Python:
+     MOBILE_PLATFORM=ios IOS_DEVICE_NAME="iPhone 17" pytest tests-py
+     ```
 
 ### 5. Download Pre-Built Binaries & Run Preflight Check
 1. Click **Use this template** on `github.com/jon-salud/taskflow-mobile-sandbox` and clone your repo.
