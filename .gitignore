@@ -1,0 +1,35 @@
+# Build artifacts & release binaries (upload to GitHub Releases, never commit binaries)
+dist/
+*.apk
+*.aab
+*.ipa
+*.app.zip
+
+# Android / Gradle
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+*.iml
+
+# iOS / Xcode
+app/ios/build/
+app/ios/*.xcworkspace/
+app/ios/DerivedData/
+*.xcuserstate
+
+# Node / Python / Appium artifacts
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+allure-results/
+artifacts/
+logs/
+*.log
+
+# OS / Editor
+.DS_Store
+.env
+.env.local

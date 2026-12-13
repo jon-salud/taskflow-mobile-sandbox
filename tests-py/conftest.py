@@ -1,0 +1,38 @@
+import os
+from pathlib import Path
+import pytest
+from appium import webdriver
+from appium.options.android import UiAutomator2Options
+from appium.options.ios import XCUITestOptions
+
+
+def build_options(worker_offset: int = 0):
+    platform = os.getenv("MOBILE_PLATFORM", "android").lower()
+    root_dir = Path(__file__).resolve().parent.parent
+
+    if platform == "ios":
+        opts = XCUITestOptions()
+        opts.device_name = os.getenv("IOS_DEVICE_NAME", "iPhone 17")
+        opts.app = os.getenv("IOS_APP_PATH", str(root_dir / "dist" / "TaskFlowMobile-ios-simulator.app.zip"))
+        opts.set_capability("appium:wdaLocalPort", 8100 + worker_offset)
+        return opts
+
+    opts = UiAutomator2Options()
+    opts.device_name = os.getenv("ANDROID_DEVICE_NAME", "Android Emulator")
+    if os.getenv("ANDROID_UDID"):
+        opts.udid = os.getenv("ANDROID_UDID")
+    opts.app = os.getenv("ANDROID_APP_PATH", str(root_dir / "dist" / "TaskFlowMobile-android.apk"))
+    opts.app_wait_activity = "com.taskflow.mobile.*"
+    opts.set_capability("appium:systemPort", 8200 + worker_offset)
+    opts.set_capability("appium:chromedriverPort", 9515 + worker_offset)
+    opts.set_capability("appium:mjpegServerPort", 7810 + worker_offset)
+    return opts
+
+
+@pytest.fixture
+def driver():
+    worker_offset = int(os.getenv("PYTEST_XDIST_WORKER_COUNT", "0"))
+    appium_url = os.getenv("APPIUM_URL", "http://127.0.0.1:4723")
+    drv = webdriver.Remote(appium_url, options=build_options(worker_offset))
+    yield drv
+    drv.quit()

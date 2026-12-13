@@ -1,0 +1,17 @@
+{
+  "name": "taskflow-mobile-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow Mobile AUT and dual-stack Appium 3 training sandbox (Android UiAutomator2 + iOS XCUITest parity)",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "audit:security": "node scripts/security-audit.mjs",
+    "test:unit": "node --test scripts/security-audit.test.mjs",
+    "build:android": "bash scripts/build-android.sh",
+    "build:ios": "bash scripts/build-ios-simulator.sh",
+    "test:ts": "npm --prefix tests-ts test"
+  }
+}

@@ -1,0 +1,191 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		111111111111111111111101 /* TaskFlowMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222222201 /* TaskFlowMobileApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		222222222222222222222200 /* TaskFlowMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskFlowMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		222222222222222222222201 /* TaskFlowMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFlowMobileApp.swift; sourceTree = "<group>"; };
+		222222222222222222222202 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		333333333333333333333301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		444444444444444444444400 = {
+			isa = PBXGroup;
+			children = (
+				444444444444444444444401 /* TaskFlowMobile */,
+				444444444444444444444402 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		444444444444444444444401 /* TaskFlowMobile */ = {
+			isa = PBXGroup;
+			children = (
+				222222222222222222222201 /* TaskFlowMobileApp.swift */,
+				222222222222222222222202 /* Info.plist */,
+			);
+			path = TaskFlowMobile;
+			sourceTree = "<group>";
+		};
+		444444444444444444444402 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				222222222222222222222200 /* TaskFlowMobile.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		555555555555555555555501 /* TaskFlowMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 666666666666666666666602 /* Build configuration list for PBXNativeTarget "TaskFlowMobile" */;
+			buildPhases = (
+				777777777777777777777701 /* Sources */,
+				333333333333333333333301 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TaskFlowMobile;
+			productName = TaskFlowMobile;
+			productReference = 222222222222222222222200 /* TaskFlowMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		888888888888888888888801 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 666666666666666666666601 /* Build configuration list for PBXProject "TaskFlowMobile" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 444444444444444444444400;
+			productRefGroup = 444444444444444444444402 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				555555555555555555555501 /* TaskFlowMobile */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		777777777777777777777701 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				111111111111111111111101 /* TaskFlowMobileApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		999999999999999999999901 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		999999999999999999999902 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		999999999999999999999903 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TaskFlowMobile/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.taskflow.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		999999999999999999999904 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TaskFlowMobile/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.taskflow.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		666666666666666666666601 /* Build configuration list for PBXProject "TaskFlowMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				999999999999999999999901 /* Debug */,
+				999999999999999999999902 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		666666666666666666666602 /* Build configuration list for PBXNativeTarget "TaskFlowMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				999999999999999999999903 /* Debug */,
+				999999999999999999999904 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 888888888888888888888801 /* Project object */;
+}
