@@ -21,17 +21,33 @@ Follow this **First-Time Mobile Workstation Setup Addendum** if you have never s
 ### 2. Android Studio, Android SDK & Emulator (Primary Hands-On Path)
 1. Install **Android Studio** and launch it once to finish the Standard SDK setup.
 2. Open **Virtual Device Manager** in Android Studio, create a **Pixel 6 / API 34 or 35** emulator (`x86_64` on Intel/AMD/Linux/Windows, `arm64-v8a` on Apple Silicon), and boot it once.
-3. Add `ANDROID_HOME` and SDK tools to your shell profile (`~/.zshrc` or PowerShell `$PROFILE`):
-   - **macOS:**
+3. **Persist `JAVA_HOME`, `ANDROID_HOME`, and SDK tools** in your shell profile (bare `export` / `$env:` commands only last for the current terminal tab, so a new tab will report `NOT set!` when running `appium driver doctor`):
+   - **macOS (`~/.zshrc`):**
      ```bash
+     cat <<'EOF' >> ~/.zshrc
+     export JAVA_HOME=$(/usr/libexec/java_home -v 17)
      export ANDROID_HOME="$HOME/Library/Android/sdk"
      export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+     EOF
+     source ~/.zshrc
+     ```
+   - **Linux (`~/.bashrc`):**
+     ```bash
+     cat <<'EOF' >> ~/.bashrc
+     export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+     export ANDROID_HOME="$HOME/Android/Sdk"
+     export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+     EOF
+     source ~/.bashrc
      ```
    - **Windows (PowerShell):**
      ```powershell
-     $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
-     $env:Path += ";$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator"
+     [Environment]::SetEnvironmentVariable("JAVA_HOME", "C:\Program Files\Eclipse Adoptium\jdk-17...", "User")
+     [Environment]::SetEnvironmentVariable("ANDROID_HOME", "$env:LOCALAPPDATA\Android\Sdk", "User")
+     [Environment]::SetEnvironmentVariable("Path", "$env:Path;$env:LOCALAPPDATA\Android\Sdk\platform-tools;$env:LOCALAPPDATA\Android\Sdk\emulator", "User")
+     # Open a new PowerShell window after running these
      ```
+   *(Replace the Windows `jdk-17...` path with your installed Temurin 17 folder name.)*
 4. Verify your emulator is visible: `adb devices` (should show `emulator-5554  device`).
 
 ### 3. Appium Server, Drivers & Appium Inspector
@@ -67,6 +83,10 @@ Install **Appium Inspector** from the official Appium Inspector GitHub Releases 
    npm run test:unit
    npm run audit:security
    ```
+   **Reading `appium driver doctor` output (`0 required fixes needed`):**
+   - If you see `0 required fixes needed`, your setup is ready even when optional warnings appear.
+   - **`ffmpeg` (optional):** only needed for emulator screen recordings (`brew install ffmpeg` on macOS).
+   - **`gst-launch-1.0` / GStreamer (optional):** only used by a deprecated Appium streaming extension — safe to ignore.
 
 ### 6. Zero-Local-Emulator Fallback (GitHub Actions `/dev/kvm`)
 If your laptop cannot run a local Android Emulator (or you are editing inside GitHub Codespaces, which lacks nested KVM):
