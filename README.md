@@ -113,5 +113,11 @@ If your laptop cannot run a local Android Emulator (or you are editing inside Gi
 ---
 
 ## Opt-In Mobile Bug Modes
-Activate via the in-app **Bugs** button or via deep link (`adb shell am start -W -a android.intent.action.VIEW -d "taskflow://bug-mode?mode=missing-a11y-id,dom-reorder"`):
+Appium resets app data between sessions by default (`noReset: false`), so pass `TASKFLOW_BUG_MODES` at test launch (Android & iOS) to inject regressions:
+```sh
+MOBILE_PLATFORM=android TASKFLOW_BUG_MODES=auth-expiry npm run test:ts
+```
+When toggling **Bugs (0)** manually or via deep link (`adb shell am start -W -a android.intent.action.VIEW -d "taskflow://bug-mode?mode=missing-a11y-id,dom-reorder"`), run Appium with `APPIUM_NO_RESET=1` so the persisted state survives session startup.
+
+Supported modes:
 `auth-expiry`, `cross-tenant-deeplink`, `sensitive-log-leak`, `missing-a11y-id`, `dom-reorder`, `slow-hydration`, `stale-toast`, `permission-deny-loop`, `webview-delay`, `api-500`, `small-screen-clip`, `race-condition`, `background-anr-crash`.

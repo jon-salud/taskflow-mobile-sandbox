@@ -3,6 +3,8 @@ import { resolve } from "node:path";
 const platform = (process.env.MOBILE_PLATFORM || "android").toLowerCase();
 const workerOffset = Number(process.env.WDIO_WORKER_OFFSET || 0);
 const isAndroid = platform === "android";
+const bugModes = (process.env.TASKFLOW_BUG_MODES || "").trim();
+const noReset = ["1", "true"].includes((process.env.APPIUM_NO_RESET || "").toLowerCase());
 
 const androidCaps = {
   platformName: "Android",
@@ -11,6 +13,8 @@ const androidCaps = {
   ...(process.env.ANDROID_UDID ? { "appium:udid": process.env.ANDROID_UDID } : {}),
   "appium:app": process.env.ANDROID_APP_PATH || resolve("../dist/TaskFlowMobile-android.apk"),
   "appium:appWaitActivity": "com.taskflow.mobile.*",
+  ...(bugModes ? { "appium:optionalIntentArguments": `--es bug_modes ${bugModes}` } : {}),
+  ...(noReset ? { "appium:noReset": true } : {}),
   "appium:systemPort": 8200 + workerOffset,
   "appium:chromedriverPort": 9515 + workerOffset,
   "appium:mjpegServerPort": 7810 + workerOffset,
@@ -23,6 +27,8 @@ const iosCaps = {
   "appium:deviceName": process.env.IOS_DEVICE_NAME || "iPhone 17",
   ...(process.env.IOS_PLATFORM_VERSION ? { "appium:platformVersion": process.env.IOS_PLATFORM_VERSION } : {}),
   "appium:app": process.env.IOS_APP_PATH || resolve("../dist/TaskFlowMobile-ios-simulator.app.zip"),
+  ...(bugModes ? { "appium:processArguments": { env: { TASKFLOW_BUG_MODES: bugModes } } } : {}),
+  ...(noReset ? { "appium:noReset": true } : {}),
   "appium:wdaLocalPort": 8100 + workerOffset,
   "appium:newCommandTimeout": 120,
 };

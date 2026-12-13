@@ -38,11 +38,27 @@ final class TaskFlowStore: ObservableObject {
     @Published var confirmStatus: String = "Idle"
     @Published var networkBanner: String? = nil
     @Published var deepLinkBanner: String? = nil
+    private static let bugModesDefaultsKey = "taskflow_bug_modes"
+
     @Published var tasks: [TaskItem] = [
         TaskItem(id: "TF-101", title: "Verify W3C capabilities", priority: "high", tenant: "tenant-a"),
         TaskItem(id: "TF-102", title: "Replace brittle XPath selectors", priority: "medium", tenant: "tenant-a"),
         TaskItem(id: "TF-103", title: "Mask sensitive login logs", priority: "high", tenant: "tenant-a")
     ]
+
+    init() {
+        let envModes = ProcessInfo.processInfo.environment["TASKFLOW_BUG_MODES"]
+        let raw = envModes ?? UserDefaults.standard.string(forKey: Self.bugModesDefaultsKey) ?? ""
+        let parsed = raw.split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        bugModes = Set(parsed)
+        networkBanner = bugModes.contains("api-500")
+            ? "HTTP 500 from API sandbox — offline retry queue active"
+            : nil
+    }
+
+    private func persistBugModes() {
+        UserDefaults.standard.set(bugModes.sorted().joined(separator: ","), forKey: Self.bugModesDefaultsKey)
+    }
 
     func hasBug(_ mode: String) -> Bool {
         bugModes.contains(mode)
@@ -59,6 +75,7 @@ final class TaskFlowStore: ObservableObject {
         } else if !hasBug("api-500") {
             networkBanner = nil
         }
+        persistBugModes()
     }
 
     func fillRole(_ role: String) {
@@ -151,6 +168,10 @@ final class TaskFlowStore: ObservableObject {
         if host == "bug-mode", let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
            let modeVal = comps.queryItems?.first(where: { $0.name == "mode" })?.value {
             bugModes = Set(modeVal.split(separator: ",").map { String($0) }.filter { !$0.isEmpty })
+            networkBanner = bugModes.contains("api-500")
+                ? "HTTP 500 from API sandbox — offline retry queue active"
+                : nil
+            persistBugModes()
             deepLinkBanner = "Bug modes set: \(bugModes.sorted().joined(separator: ", "))"
             return
         }

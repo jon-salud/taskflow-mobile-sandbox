@@ -48,6 +48,8 @@ public class MainActivity extends Activity {
 
     private static final String TAG = "TaskFlowMobile";
     private static final int REQ_CAMERA = 1001;
+    private static final String PREFS_NAME = "taskflow_prefs";
+    private static final String KEY_BUG_MODES = "bug_modes";
 
     private static final String COLOR_BG = "#F4F4F0";
     private static final String COLOR_SURFACE = "#FFFFFF";
@@ -115,6 +117,7 @@ public class MainActivity extends Activity {
         tasks.add(new TaskItem("TF-102", "Replace brittle XPath selectors", "medium"));
         tasks.add(new TaskItem("TF-103", "Mask sensitive login logs", "high"));
 
+        loadBugModes();
         buildRootShell();
         handleIntent(getIntent());
         renderActiveTab();
@@ -170,6 +173,20 @@ public class MainActivity extends Activity {
         updateHeader();
     }
 
+    private void loadBugModes() {
+        String saved = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(KEY_BUG_MODES, "");
+        if (saved != null && !saved.isEmpty()) {
+            applyBugModeString(saved);
+        }
+    }
+
+    private void saveBugModes() {
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                .edit()
+                .putString(KEY_BUG_MODES, String.join(",", bugModes))
+                .apply();
+    }
+
     private void applyBugModeString(String raw) {
         bugModes.clear();
         for (String part : raw.split(",")) {
@@ -181,6 +198,7 @@ public class MainActivity extends Activity {
         networkBanner = bugModes.contains("api-500")
                 ? "HTTP 500 from API sandbox — offline retry queue active"
                 : null;
+        saveBugModes();
     }
 
     private void buildRootShell() {
@@ -920,6 +938,7 @@ public class MainActivity extends Activity {
                 networkBanner = bugModes.contains("api-500")
                         ? "HTTP 500 from API sandbox — offline retry queue active"
                         : null;
+                saveBugModes();
             });
             list.addView(cb);
         }

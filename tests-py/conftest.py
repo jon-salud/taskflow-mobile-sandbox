@@ -8,12 +8,18 @@ from appium.options.ios import XCUITestOptions
 
 def build_options(worker_offset: int = 0):
     platform = os.getenv("MOBILE_PLATFORM", "android").lower()
+    bug_modes = os.getenv("TASKFLOW_BUG_MODES", "").strip()
+    no_reset = os.getenv("APPIUM_NO_RESET", "").lower() in ("1", "true")
     root_dir = Path(__file__).resolve().parent.parent
 
     if platform == "ios":
         opts = XCUITestOptions()
         opts.device_name = os.getenv("IOS_DEVICE_NAME", "iPhone 17")
         opts.app = os.getenv("IOS_APP_PATH", str(root_dir / "dist" / "TaskFlowMobile-ios-simulator.app.zip"))
+        if bug_modes:
+            opts.set_capability("appium:processArguments", {"env": {"TASKFLOW_BUG_MODES": bug_modes}})
+        if no_reset:
+            opts.no_reset = True
         opts.set_capability("appium:wdaLocalPort", 8100 + worker_offset)
         return opts
 
@@ -23,6 +29,10 @@ def build_options(worker_offset: int = 0):
         opts.udid = os.getenv("ANDROID_UDID")
     opts.app = os.getenv("ANDROID_APP_PATH", str(root_dir / "dist" / "TaskFlowMobile-android.apk"))
     opts.app_wait_activity = "com.taskflow.mobile.*"
+    if bug_modes:
+        opts.set_capability("appium:optionalIntentArguments", f"--es bug_modes {bug_modes}")
+    if no_reset:
+        opts.no_reset = True
     opts.set_capability("appium:systemPort", 8200 + worker_offset)
     opts.set_capability("appium:chromedriverPort", 9515 + worker_offset)
     opts.set_capability("appium:mjpegServerPort", 7810 + worker_offset)
