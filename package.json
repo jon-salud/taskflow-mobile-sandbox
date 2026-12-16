@@ -1,6 +1,7 @@
 {
   "name": "taskflow-mobile-sandbox",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "TaskFlow Mobile AUT and dual-stack Appium 3 training sandbox (Android UiAutomator2 + iOS XCUITest parity)",
   "engines": {
